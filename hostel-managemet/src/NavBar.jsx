@@ -4,169 +4,218 @@ import { Link, useNavigate } from "react-router-dom";
 function NavBar() {
   const navigate = useNavigate();
 
-  // Get user data from localStorage
+  // SAFE PARSE (OUTSIDE RENDER LOGIC)
   const userData = localStorage.getItem("user");
 
-  const user = userData && userData !== "undefined"
-    ? JSON.parse(userData)
-    : null;
+  let user = null;
 
-  // Logout Function
+  try {
+    user =
+      userData && userData !== "undefined"
+        ? JSON.parse(userData)
+        : null;
+  } catch (error) {
+    console.log("User parse error:", error);
+    user = null;
+  }
+
   const handleLogout = () => {
     localStorage.removeItem("user");
+    localStorage.removeItem("role");
     localStorage.removeItem("token");
+
     navigate("/login");
   };
 
   return (
-    <>
-      {/* Navbar */}
+    <nav className="navbar navbar-expand-lg shadow-sm bg-white">
+      <div className="container">
 
-      <nav className="navbar navbar-expand-lg shadow-sm bg-white">
-        <div className="container">
+        {/* BRAND */}
+        <Link className="navbar-brand fw-bold text-primary" to="/">
+          <i className="fa-solid fa-building me-2"></i>
+          Hostel Management
+        </Link>
 
-          {/* Logo */}
+        {/* TOGGLER */}
+        <button
+          className="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNavDropdown"
+        >
+          <span className="navbar-toggler-icon"></span>
+        </button>
 
-          <Link
-            className="navbar-brand fw-bold text-primary"
-            to="/"
-          >
-            <i className="fa-solid fa-building me-2"></i>
-            Hostel Management
-          </Link>
+        {/* NAV */}
+        <div className="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul className="navbar-nav ms-auto align-items-center">
 
-          {/* Mobile Toggle */}
+            <li className="nav-item">
+              <Link className="nav-link fw-semibold" to="/">
+                Home
+              </Link>
+            </li>
 
-          <button
-            className="navbar-toggler"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navbarNavDropdown"
-          >
-            <span className="navbar-toggler-icon"></span>
-          </button>
+            <li className="nav-item">
+              <Link className="nav-link fw-semibold" to="/about">
+                About Us
+              </Link>
+            </li>
 
-          {/* Navbar Content */}
+            <li className="nav-item">
+              <Link className="nav-link fw-semibold" to="/contact">
+                Contact Us
+              </Link>
+            </li>
 
-          <div
-            className="collapse navbar-collapse"
-            id="navbarNavDropdown"
-          >
-            <ul className="navbar-nav ms-auto align-items-center">
-
-              {/* Home */}
-
-              <li className="nav-item">
-                <Link
-                  className="nav-link active fw-semibold"
-                  to="/"
+            {/* LOGIN */}
+            {!user && (
+              <li className="nav-item dropdown">
+                <button
+                  className="nav-link dropdown-toggle fw-semibold border-0 bg-transparent"
+                  type="button"
+                  data-bs-toggle="dropdown"
                 >
-                  Home
-                </Link>
+                  Login
+                </button>
+
+                <ul className="dropdown-menu shadow border-0">
+                  <li>
+                    <Link className="dropdown-item" to="/login">
+                      Student Login
+                    </Link>
+                  </li>
+                  <li>
+                    <Link className="dropdown-item" to="/warden-login">
+                      Warden Login
+                    </Link>
+                  </li>
+                </ul>
               </li>
+            )}
 
-              {/* About */}
+            {/* PROFILE */}
+            {user && (
+              <li className="nav-item dropdown ms-2">
 
-              <li className="nav-item">
-                <Link
-                  className="nav-link fw-semibold"
-                  to="/about"
+                <button
+                  className="nav-link dropdown-toggle fw-semibold d-flex align-items-center border-0 bg-transparent px-3 py-2 rounded-pill shadow-sm"
+                  type="button"
+                  data-bs-toggle="dropdown"
+                  style={{
+                    background: "rgba(13,110,253,0.08)",
+                  }}
                 >
-                  About Us
-                </Link>
-              </li>
 
-              {/* Contact */}
-
-              <li className="nav-item">
-                <Link
-                  className="nav-link fw-semibold"
-                  to="/contact"
-                >
-                  Contact Us
-                </Link>
-              </li>
-
-              {/* If User NOT Logged In */}
-
-              {!user && (
-                <li className="nav-item dropdown">
-                  <button
-                    className="nav-link dropdown-toggle fw-semibold border-0 bg-transparent"
-                    type="button"
-                    data-bs-toggle="dropdown"
+                  {/* ICON */}
+                  <div
+                    className="d-flex justify-content-center align-items-center me-2"
+                    style={{
+                      width: "42px",
+                      height: "42px",
+                      borderRadius: "50%",
+                      background:
+                        "linear-gradient(135deg, #0d6efd, #4dabff)",
+                      color: "#fff",
+                      fontSize: "18px",
+                    }}
                   >
-                    Login
-                  </button>
+                    <i className="fa-solid fa-user"></i>
+                  </div>
 
-                  <ul className="dropdown-menu shadow border-0">
-                    <li>
-                      <Link
-                        className="dropdown-item"
-                        to="/login"
-                      >
-                        Student Login
-                      </Link>
-                    </li>
+                  {/* NAME */}
+                  <span style={{ color: "#0d6efd", fontWeight: "600" }}>
+                    {user?.name || "User"}
+                  </span>
 
-                    <li>
-                      <Link
-                        className="dropdown-item"
-                        to="/warden-login"
-                      >
-                        Warden Login
-                      </Link>
-                    </li>
-                  </ul>
-                </li>
-              )}
+                </button>
 
-              {/* Profile Section */}
+                {/* DROPDOWN */}
+                <ul
+                  className="dropdown-menu dropdown-menu-end border-0 shadow-lg p-0 overflow-hidden"
+                  style={{
+                    width: "280px",
+                    borderRadius: "18px",
+                  }}
+                >
 
-              {user && (
-                <li className="nav-item dropdown ms-2">
-
-                  <button
-                    className="nav-link dropdown-toggle fw-semibold d-flex align-items-center border-0 bg-transparent"
-                    type="button"
-                    data-bs-toggle="dropdown"
+                  {/* HEADER */}
+                  <li
+                    className="text-center text-white p-4"
+                    style={{
+                      background:
+                        "linear-gradient(135deg, #0d6efd, #4dabff)",
+                    }}
                   >
-                    <i className="fa-solid fa-user-circle fs-4 text-primary me-2"></i>
 
-                    {user.name}
-                  </button>
+                    <div
+                      className="mx-auto mb-3 d-flex align-items-center justify-content-center"
+                      style={{
+                        width: "70px",
+                        height: "70px",
+                        borderRadius: "50%",
+                        background: "#fff",
+                        color: "#0d6efd",
+                        fontSize: "30px",
+                        fontWeight: "bold",
+                      }}
+                    >
+                      {user?.name?.charAt(0)?.toUpperCase() || "U"}
+                    </div>
 
-                  <ul className="dropdown-menu dropdown-menu-end shadow border-0 p-3">
+                    <h5 className="mb-1 fw-bold">
+                      {user?.name || "User"}
+                    </h5>
 
-                    <li className="mb-2">
-                      <strong>Name:</strong> {user.name}
-                    </li>
+                    <small>
+                      {user?.role === "warden" ? "Warden" : "Student"}
+                    </small>
 
-                    <li className="mb-3">
-                      <strong>Email:</strong> {user.email}
-                    </li>
+                  </li>
 
-                    <li>
-                      <button
-                        onClick={handleLogout}
-                        className="btn btn-danger w-100"
-                      >
-                        <i className="fa-solid fa-right-from-bracket me-2"></i>
+                  {/* BODY */}
+                  <li className="p-3">
 
-                        Logout
-                      </button>
-                    </li>
+                    <div className="mb-3">
+                      <p className="mb-1 text-muted small">
+                        Email Address
+                      </p>
+                      <div className="fw-semibold">
+                        {user?.email || "Not Available"}
+                      </div>
+                    </div>
 
-                  </ul>
+                    <div className="mb-3">
+                      <p className="mb-1 text-muted small">
+                        Role
+                      </p>
 
-                </li>
-              )}
+                      <span className="fw-semibold"> 
+                        {user?.role === "warden" ? "Warden" : "Student"}
+                      </span>
+                    </div>
 
-            </ul>
-          </div>
+                    {/* LOGOUT */}
+                    <button
+                      onClick={handleLogout}
+                      className="btn btn-danger w-100 rounded-pill fw-semibold"
+                    >
+                      <i className="fa-solid fa-right-from-bracket me-2"></i>
+                      Logout
+                    </button>
+
+                  </li>
+
+                </ul>
+
+              </li>
+            )}
+
+          </ul>
         </div>
-      </nav>
-    </>
+      </div>
+    </nav>
   );
 }
 

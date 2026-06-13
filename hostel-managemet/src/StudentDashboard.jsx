@@ -1,7 +1,64 @@
 import "bootstrap/dist/css/bootstrap.min.css";
 import "@fortawesome/fontawesome-free/css/all.min.css";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  FaUsers,
+  FaCalendarCheck,
+  FaUserCheck,
+  FaScrewdriverWrench,
+  FaRightFromBracket,
+  FaBuilding,
+} from "react-icons/fa6";
+import axios from "axios";
+import { useEffect, useState } from "react";
 
 export default function StudentDashboard() {
+  const [dashboardData, setDashboardData] = useState({
+    roomNo: "",
+    feeStatus: "",
+    complaints: 0,
+    notices: 0,
+  });
+
+  useEffect(() => {
+
+    const fetchDashboard = async () => {
+
+      try {
+
+        const token =
+          localStorage.getItem("token");
+
+        const res = await axios.get(
+          "http://localhost:5000/api/student/dashboard",
+          {
+            headers: {
+              Authorization:
+                `Bearer ${token}`,
+            },
+          }
+        );
+
+        setDashboardData(res.data);
+
+      } catch (error) {
+        console.error(error);
+      }
+    };
+
+    fetchDashboard();
+
+  }, []);
+
+  
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("token");
+    localStorage.removeItem("role");
+    navigate("/login");
+  };
   const dashboardCards = [
     {
       title: "Room Details",
@@ -37,25 +94,28 @@ export default function StudentDashboard() {
     {
       icon: "fa-bed",
       title: "Room No.",
-      value: "A-204",
+      value: dashboardData.roomNo,
       textClass: "text-muted",
     },
     {
       icon: "fa-credit-card",
       title: "Fee Status",
-      value: "Paid",
-      textClass: "text-success",
+      value: dashboardData.feeStatus,
+      textClass:
+        dashboardData.feeStatus === "Paid"
+          ? "text-success"
+          : "text-danger",
     },
     {
       icon: "fa-triangle-exclamation",
       title: "Complaints",
-      value: "2 Pending",
+      value: `${dashboardData.complaints} Pending`,
       textClass: "text-muted",
     },
     {
       icon: "fa-bullhorn",
       title: "New Notices",
-      value: "3 Updates",
+      value: `${dashboardData.notices} Updates`,
       textClass: "text-muted",
     },
   ];
@@ -84,12 +144,6 @@ export default function StudentDashboard() {
             Student Portal
           </a>
 
-          <div className="ms-auto">
-            <button className="btn btn-outline-primary rounded-pill px-4">
-              <i className="fa-solid fa-right-from-bracket me-2"></i>
-              Logout
-            </button>
-          </div>
         </div>
       </nav>
 

@@ -5,38 +5,6 @@ import axios from "axios";
 
 
 export default function ViewNotices() {
-  /*
-  const notices = [
-    {
-      icon: "fa-credit-card",
-      title: "Hostel Fee Submission Deadline",
-      date: "8 May 2026",
-      description:
-        "Students are requested to submit semester hostel fees before 20 May 2026 to avoid late payment penalties.",
-    },
-    {
-      icon: "fa-wifi",
-      title: "Internet Maintenance Notice",
-      date: "6 May 2026",
-      description:
-        "Hostel WiFi services may remain unavailable from 2 PM to 5 PM due to scheduled maintenance work.",
-    },
-    {
-      icon: "fa-broom",
-      title: "Room Inspection & Cleaning Drive",
-      date: "4 May 2026",
-      description:
-        "Room inspections and cleanliness checks will be conducted block-wise this weekend.",
-    },
-    {
-      icon: "fa-user-check",
-      title: "Visitor Timing Update",
-      date: "2 May 2026",
-      description:
-        "Visitor entry timings have been updated from 4 PM to 7 PM for all hostel blocks.",
-    },
-  ];
-  */
 
   const [notices, setNotices] = useState([]);
 
@@ -44,8 +12,9 @@ export default function ViewNotices() {
   const fetchNotices = async () => {
     try {
       const token = localStorage.getItem("token");
+      console.log(token);
       const res = await axios.get(
-        "http://localhost:5000/api/notices",
+        "http://localhost:5000/api/student/notices",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -54,8 +23,13 @@ export default function ViewNotices() {
       );
       setNotices(res.data);
     } catch (error) {
-      console.log(error);
-    }
+
+  console.log(error);
+
+  console.log(error.response);
+
+  console.log(error.response.data);
+}
   };
   fetchNotices();
 }, []);
@@ -81,7 +55,7 @@ export default function ViewNotices() {
             href="/studentportal"
           >
             <i className="fa-solid fa-building me-2"></i>
-            Hostel Management
+            Student Portal
           </a>
 
           {/* Dashboard Button */}

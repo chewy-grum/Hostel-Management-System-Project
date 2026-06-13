@@ -2,6 +2,33 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 export default function Footer() {
+
+  const role = localStorage.getItem("role");
+
+  const services = {
+    student: [
+      { name: "Room Details", path: "/room_details" },
+      { name: "Pay Fees", path: "/pay_fees" },
+      { name: "Raise Complaint", path: "/raise_complaints" },
+      { name: "View Notices", path: "/view_notice" },
+    ],
+
+    warden: [
+      { name: "Attendance", path: "/attendance" },
+      { name: "Visitors", path: "/visitor-entry" },
+      { name: "Complaints", path: "/warden-complaints" },
+      { name: "Monitor Students", path: "/monitor-students" },
+    ],
+
+    admin: [
+      { name: "Manage Rooms", path: "/manage-rooms" },
+      { name: "Manage Users", path: "/manage-users" },
+      { name: "Attendance", path: "/admin-attendance" },
+      { name: "Analytics", path: "/system-analytics" },
+    ],
+  };
+
+
   return (
     <>
       <style>
@@ -44,7 +71,6 @@ export default function Footer() {
                 A centralized hostel management platform for students and wardens.
               </p>
 
-              {/* Social Icons */}
               <div className="mt-4">
                 <a
                   href="https://facebook.com"
@@ -86,9 +112,12 @@ export default function Footer() {
 
             {/* Quick Links */}
             <div className="col-lg-3 col-md-6">
-              <h5 className="fw-bold text-primary mb-4">Quick Links</h5>
+              <h5 className="fw-bold text-primary mb-4">
+                Quick Links
+              </h5>
 
               <ul className="list-unstyled">
+
                 <li className="mb-2">
                   <Link to="/" className="footer-link">
                     Home
@@ -101,49 +130,117 @@ export default function Footer() {
                   </Link>
                 </li>
 
-                <li className="mb-2">
-                  <Link to="/login" className="footer-link">
-                    Student Portal
-                  </Link>
-                </li>
+                {role === "student" && (
+                  <li className="mb-2">
+                    <Link
+                      to="/student_portal"
+                      className="footer-link"
+                    >
+                      Student Dashboard
+                    </Link>
+                  </li>
+                )}
 
-                <li className="mb-2">
-                  <Link to="/warden-login" className="footer-link">
-                    Warden Portal
-                  </Link>
-                </li>
+                {role === "warden" && (
+                  <li className="mb-2">
+                    <Link
+                      to="/warden-dashboard"
+                      className="footer-link"
+                    >
+                      Warden Dashboard
+                    </Link>
+                  </li>
+                )}
+
+                {role === "admin" && (
+                  <li className="mb-2">
+                    <Link
+                      to="/admin-dashboard"
+                      className="footer-link"
+                    >
+                      Admin Dashboard
+                    </Link>
+                  </li>
+                )}
+
+                {!role && (
+                  <>
+                    <li className="mb-2">
+                      <Link to="/login" className="footer-link">
+                        Student Portal
+                      </Link>
+                    </li>
+
+                    <li className="mb-2">
+                      <Link
+                        to="/warden-login"
+                        className="footer-link"
+                      >
+                        Warden Portal
+                      </Link>
+                    </li>
+                  </>
+                )}
+
               </ul>
             </div>
 
+
             {/* Services */}
             <div className="col-lg-3 col-md-6">
-              <h5 className="fw-bold text-primary mb-4">Services</h5>
+              <h5 className="fw-bold text-primary mb-4">
+                Services
+              </h5>
 
               <ul className="list-unstyled">
-                <li className="text-muted mb-2 footer-link">
-                  Room Allocation
-                </li>
 
-                <li className="text-muted mb-2 footer-link">
-                  Fee Payment
-                </li>
+                {role && services[role] ? (
+                  services[role].map((service, index) => (
+                    <li className="mb-2" key={index}>
+                      <Link
+                        to={service.path}
+                        className="footer-link"
+                      >
+                        {service.name}
+                      </Link>
+                    </li>
+                  ))
+                ) : (
+                  <>
+                    <li className="text-muted mb-2">
+                      Room Allocation
+                    </li>
 
-                <li className="text-muted mb-2 footer-link">
-                  Complaints
-                </li>
+                    <li className="text-muted mb-2">
+                      Fee Payment
+                    </li>
 
-                <li className="text-muted footer-link">
-                  Notices
-                </li>
+                    <li className="text-muted mb-2">
+                      Complaints
+                    </li>
+
+                    <li className="text-muted">
+                      Notices
+                    </li>
+                  </>
+                )}
+
               </ul>
             </div>
 
             {/* Contact */}
             <div className="col-lg-2 col-md-6">
-              <h5 className="fw-bold text-primary mb-4">Contact</h5>
+              <h5 className="fw-bold text-primary mb-4">
+                Contact
+              </h5>
 
-              <p className="text-muted">hostel@gmail.com</p>
-              <p className="text-muted">+91 9876543210</p>
+              <p className="text-muted">
+                hostelmanagement@gmail.com
+              </p>
+
+              <p className="text-muted">
+                +91 9876543210
+              </p>
             </div>
 
           </div>

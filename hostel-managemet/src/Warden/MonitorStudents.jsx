@@ -1,22 +1,29 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, } from "react";
+import { Link } from "react-router-dom";
+import axios from "axios";
 
 function MonitorStudents() {
-  const [students, setStudents] = useState([
-    {
-      id: 1,
-      name: "Aarav Sharma",
-      room: "A-101",
-      course: "BCA",
-      status: "Present",
-    },
-    {
-      id: 2,
-      name: "Priya Verma",
-      room: "B-204",
-      course: "B.Tech",
-      status: "Absent",
-    },
-  ]);
+  const [students, setStudents] = useState([]);
+
+  useEffect(() => {
+
+    fetchStudents();
+
+  }, []);
+
+  const fetchStudents =
+    async () => {
+      try {
+        const res =
+          await axios.get(
+            "http://localhost:5000/api/warden/monitor-students"
+          );
+        setStudents(res.data);
+
+      } catch (error) {
+        console.log(error);
+      }
+    };
 
   return (
     <div
@@ -69,20 +76,15 @@ function MonitorStudents() {
                   {students.map((student) => (
                     <tr key={student.id}>
                       <td>{student.id}</td>
-
                       <td>{student.name}</td>
-
                       <td>{student.room}</td>
-
                       <td>{student.course}</td>
-
                       <td>
                         <span
-                          className={`badge ${
-                            student.status === "Present"
+                          className={`badge ${student.status === "Present"
                               ? "bg-success"
                               : "bg-danger"
-                          }`}
+                            }`}
                         >
                           {student.status}
                         </span>
@@ -95,20 +97,18 @@ function MonitorStudents() {
 
             {/* Back Button */}
 
-            <div className="mt-4">
-              <a
-                href="/warden-dashboard"
-                className="btn shadow"
+            <div className="mt-3">
+              <Link
+                to="/warden-dashboard"
+                className="btn btn-outline-primary"
                 style={{
-                  background: "#4f46e5",
-                  color: "white",
                   borderRadius: "12px",
                   padding: "10px 25px",
                   fontWeight: "bold",
                 }}
               >
                 Back to Dashboard
-              </a>
+              </Link>
             </div>
           </div>
         </div>

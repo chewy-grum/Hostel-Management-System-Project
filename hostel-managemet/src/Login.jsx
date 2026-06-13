@@ -2,9 +2,7 @@ import { useState } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
 import { useNavigate, Link } from "react-router-dom";
 import axios from "axios";
-import { ToastContainer, toast, } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-
+import { toast } from "react-toastify";
 
 export default function StudentLogin() {
   const navigate = useNavigate();
@@ -18,7 +16,6 @@ export default function StudentLogin() {
 
   // Handle Input Change
   const handleChange = (e) => {
-
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -29,32 +26,23 @@ export default function StudentLogin() {
   const validate = () => {
     let newErrors = {};
 
-    // Email
+    // Email Validation
     if (!formData.email.trim()) {
       newErrors.email = "Email is required";
-    } else if (
-      !/\S+@\S+\.\S+/.test(formData.email)
-    ) {
+    } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
       newErrors.email = "Enter a valid email";
     }
 
-    // Password
+    // Password Validation
     if (!formData.password) {
-      newErrors.password =
-        "Password is required";
-
-    } else if (
-      formData.password.length < 6
-    ) {
-
+      newErrors.password = "Password is required";
+    } else if (formData.password.length < 6) {
       newErrors.password =
         "Password must be at least 6 characters";
     }
-    setErrors(newErrors);
 
-    return (
-      Object.keys(newErrors).length === 0
-    );
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
   // Submit
@@ -62,54 +50,38 @@ export default function StudentLogin() {
     e.preventDefault();
 
     if (validate()) {
-      const toastId = toast.loading(
-        "Logging in..."
-      );
-
       try {
         const res = await axios.post(
-          "http://localhost:5000/api/auth/login",
+          "http://localhost:5000/api/student/auth/login",
           formData
         );
 
-        // Save token
+        // Save Token
         localStorage.setItem(
           "token",
           res.data.token
         );
-
-        // Save user
+        localStorage.setItem("role", "student");
+        
+        // Save User
         localStorage.setItem(
           "user",
-          JSON.stringify(res.data.user)
+          JSON.stringify(res.data.student)
         );
-
-        // Success Toast
-        toast.update(toastId, {
-          render: "Login Successful",
-          type: "success",
-          isLoading: false,
-          autoClose: 1000,
-        });
-
-        // Navigate
-        setTimeout(() => {
-          navigate("/student_portal");
-        }, 1000);
+        toast.success("Login Successful");
+        navigate("/student_portal");
 
       } catch (error) {
+        console.log(error);
 
-        toast.update(toastId, {
-          render:
-            error.response?.data?.message ||
-            "Incorrect or Unknown details",
-          type: "error",
-          isLoading: false,
-          autoClose: 2000,
-        });
+        toast.error(
+          error.response?.data?.message ||
+          "Login Failed"
+        );
       }
     }
   };
+
   return (
     <div
       className="d-flex justify-content-center align-items-center"
@@ -120,14 +92,6 @@ export default function StudentLogin() {
         fontFamily: "Arial, sans-serif",
       }}
     >
-
-      {/* Toast */}
-      <ToastContainer
-        position="top-right"
-        autoClose={3000}
-        hideProgressBar={true}
-      />
-
       <div
         className="card shadow-lg border-0 p-4"
         style={{
@@ -136,13 +100,14 @@ export default function StudentLogin() {
           borderRadius: "20px",
         }}
       >
-
         {/* Heading */}
-        <div className="text-center mb-4">
 
+        <div className="text-center mb-4">
           <h2
             className="fw-bold"
-            style={{ color: "#4f46e5" }}
+            style={{
+              color: "#4f46e5",
+            }}
           >
             Student Login
           </h2>
@@ -153,11 +118,12 @@ export default function StudentLogin() {
         </div>
 
         {/* Form */}
+
         <form onSubmit={handleSubmit}>
 
           {/* Email */}
-          <div className="mb-3">
 
+          <div className="mb-3">
             <label className="form-label fw-semibold">
               Email Address
             </label>
@@ -183,8 +149,8 @@ export default function StudentLogin() {
           </div>
 
           {/* Password */}
-          <div className="mb-4">
 
+          <div className="mb-4">
             <label className="form-label fw-semibold">
               Password
             </label>
@@ -209,7 +175,8 @@ export default function StudentLogin() {
             )}
           </div>
 
-          {/* Button */}
+          {/* Login Button */}
+
           <button
             type="submit"
             className="btn w-100 shadow"
@@ -223,12 +190,11 @@ export default function StudentLogin() {
           >
             Login
           </button>
-
         </form>
 
         {/* Register Link */}
-        <p className="text-center mt-4 mb-0 text-muted">
 
+        <p className="text-center mt-4 mb-0 text-muted">
           Not registered?{" "}
 
           <Link
@@ -238,9 +204,7 @@ export default function StudentLogin() {
           >
             Create Account
           </Link>
-
         </p>
-
       </div>
     </div>
   );

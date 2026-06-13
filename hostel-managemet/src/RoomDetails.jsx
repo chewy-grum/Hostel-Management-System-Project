@@ -4,49 +4,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 export default function HostelRoomDetails() {
-/*
-  const rooms = [
-    {
-      title: "Single Room",
-      price: "₹60,000/year",
-      image: "/SingleRoom.jpg",
-      description:
-        "Private room ideal for students who prefer personal space and a peaceful study environment.",
-      facilities: [
-        { icon: "fa-bed", text: "Single Bed" },
-        { icon: "fa-wifi", text: "High-Speed WiFi" },
-        { icon: "fa-table", text: "Study Table" },
-        { icon: "fa-lock", text: "Personal Locker" },
-      ],
-    },
-    {
-      title: "Double Sharing",
-      price: "₹45,000/year",
-      image: "/DoubleSharing.jpg",
-      description:
-        "Shared room for two students with balanced privacy, comfort, and affordability.",
-      facilities: [
-        { icon: "fa-bed", text: "Two Beds" },
-        { icon: "fa-fan", text: "Ceiling Fan" },
-        { icon: "fa-wifi", text: "WiFi Access" },
-        { icon: "fa-lightbulb", text: "Study Lamps" },
-      ],
-    },
-    {
-      title: "Triple Sharing",
-      price: "₹35,000/year",
-      image: "/TripleSharing.jpg",
-      description:
-        "Budget-friendly accommodation suitable for students who enjoy a social hostel environment.",
-      facilities: [
-        { icon: "fa-bed", text: "Three Beds" },
-        { icon: "fa-wifi", text: "WiFi Access" },
-        { icon: "fa-bath", text: "Shared Washroom" },
-        { icon: "fa-shield-halved", text: "24×7 Security" },
-      ],
-    },
-  ];
-*/
+
 
 const [rooms, setRooms] =
   useState([]);
@@ -56,7 +14,7 @@ useEffect(() => {
     async () => {
       try {
         const res =
-          await axios.get("http://localhost:5000/api/rooms");
+          await axios.get("http://localhost:5000/api/student/rooms");
         setRooms(res.data);
       } catch (error) {
         console.log(error);
